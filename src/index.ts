@@ -4,8 +4,8 @@
 type RuntimeEnv = Env & {
 	XMLRPC_PING_KV: KVNamespace;
 
-	// Auth for manual trigger
-	XMLRPC_PING_SECRET: string;
+	// Auth for manual trigger (unset = manual triggers are refused)
+	XMLRPC_PING_SECRET?: string;
 
 	// Site info
 	SITE_NAME?: string;
@@ -157,7 +157,8 @@ export default {
 		// Regular HTTP POST trigger for direct triggering via CURL / PowerShell Invoke-RestMethod
 		if (request.method !== "POST") return new Response("Method Not Allowed", { status: 405, headers: { Allow: "POST" } });
 		const auth = request.headers.get("authorization");
-		if (!auth || auth !== `Bearer ${env.XMLRPC_PING_SECRET}`) return new Response("Unauthorized", { status: 401 });
+		// Refuse every manual trigger while no secret is configured: otherwise the literal "Bearer undefined" would pass.
+		if (!env.XMLRPC_PING_SECRET || auth !== `Bearer ${env.XMLRPC_PING_SECRET}`) return new Response("Unauthorized", { status: 401 });
 
 		const body = (await safeJson(request)) as Partial<PingPayload & { cursor?: number }>;
 		const cursor = typeof body.cursor === "number" ? body.cursor : cursorQ ? Number(cursorQ) : 0;

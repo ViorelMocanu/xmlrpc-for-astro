@@ -11,7 +11,7 @@
 	"private": true,
 	"main": "index.ts",
 	"types": "./wrangler.generated.d.ts",
-	"packageManager": "pnpm@10.15.1",
+	"packageManager": "pnpm@10.34.10",
 	"exports": {
 		".": "./index.ts"
 	},
@@ -104,13 +104,6 @@
 		"jsdoc": "^4.0.5",
 		"prettier": "^3.9.10",
 		"typescript": "~6.0.3",
-		"wrangler": "^4.160.0"
-	},
-	"pnpm": {
-		"overrides": {
-			"eslint>minimatch": "^11.0.1",
-			"@eslint/config-array>minimatch": "^11.0.1",
-			"@typescript-eslint/typescript-estree>minimatch": "^11.0.1"
-		}
+		"wrangler": "^4.172.1"
 	}
 }

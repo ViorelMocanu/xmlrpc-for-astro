@@ -1,2 +1,16 @@
 packages:
     - .
+
+# Overrides live here (not in package.json) so each one can say when it can go.
+overrides:
+    # ESLint's tooling still asks for minimatch 10, whose newest release has open advisories.
+    # Remove once eslint >= 10.17.0, @eslint/config-array >= 0.23.7 and @typescript-eslint/typescript-estree >= 8.76.0 are installed.
+    "eslint>minimatch": "^11.0.12"
+    "@eslint/config-array>minimatch": "^11.0.12"
+    "@typescript-eslint/typescript-estree>minimatch": "^11.0.12"
+    # wrangler 4.172.1 pins ws 8.23.1 and undici 7.30.2 exactly; both have high advisories (ws < 8.23.2, undici < 7.30.4).
+    # Remove once a wrangler release pins ws >= 8.23.2 and undici >= 7.30.4 itself (check with: pnpm why ws undici).
+    "miniflare>ws": "8.23.2"
+    "miniflare>undici": "7.30.4"
+    "wrangler>undici": "7.30.4"
+    "@cloudflare/workers-utils>undici": "7.30.4"
